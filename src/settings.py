@@ -1,0 +1,7 @@
+SCREEN_WIDTH = 1280
+SCREEN_HEIGHT = 800
+
+FPS = 60
+TITLE = "2d flaformer game"
+
+BACKROUND_COLOR = (0, 0, 0)
