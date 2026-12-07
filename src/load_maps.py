@@ -4,7 +4,7 @@ import src.settings as cfg
 pygame.init()
 
 
-class LoadTile:
+class LoadMap:
 
     def __init__(self, map_data, tilesets_path, tile_position):
         self.map_data = map_data
@@ -45,7 +45,7 @@ class LoadTile:
 
         return tile_collsion
 
-    def draw(self, screen):
+    def tiles_draw(self, screen):
         for row_index, row in enumerate(self.map_data):
             for col_index, tile_code in enumerate(row):
 
