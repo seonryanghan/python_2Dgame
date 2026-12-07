@@ -18,13 +18,13 @@ load_map1 = LoadMap(
 current_map = load_map1
 
 while running:
-    
+
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
 
     screen.fill(cfg.BACKROUND_COLOR)
-    
+
     current_map.draw(screen)
 
     pygame.display.flip()

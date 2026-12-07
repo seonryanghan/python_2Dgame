@@ -26,4 +26,3 @@ game_map[25][7] = 3
 game_map[20][10] = 3
 game_map[20][11] = 3
 game_map[20][12] = 3
-
