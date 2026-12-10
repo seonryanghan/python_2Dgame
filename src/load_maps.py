@@ -32,18 +32,21 @@ class LoadMap:
             self.tiles[tile_code] = tile
 
     def get_tile_collsion(self, collsion_tiles):
-        tile_collsion = []
+            solid_tiles = []
+            size = cfg.TILE_SIZE
 
-        for row_index, row in enumerate(self.map_data):
-            for col_index, tile_code in enumerate(row):
-                if tile_code in (collsion_tiles(None, False))[1]:
-                    x = col_index * 32
-                    y = row_index * 32
+            for row_index, row in enumerate(self.map_data):
+                for col_index, tile_code in enumerate(row):
+                    _, is_solid = collsion_tiles.get(tile_code, (None, False))
 
-                rect = (x, y, 32, 32)
-                tile_collsion.append(rect)
+                    if not is_solid:
+                        continue
 
-        return tile_collsion
+                    x = col_index * size
+                    y = row_index * size
+                    solid_tiles.append(pygame.Rect(x, y, size, size))
+
+            return solid_tiles
 
     def tiles_draw(self, screen):
         for row_index, row in enumerate(self.map_data):
